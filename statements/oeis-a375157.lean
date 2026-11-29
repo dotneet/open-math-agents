@@ -7,6 +7,9 @@ Credit: @dotneet
 For base n, the entries of two 3 × 3 matrices A and B are digits in
 {0, ..., n - 1}. Their matrix product is required to have, in each position,
 the value n * Aᵢⱼ + Bᵢⱼ, the base-n concatenation of those two digits.
+The OEIS title says “0 to n”. The standard digit range used here reproduces
+the published counts 2, 43, 462 in bases 2, 3, 4. Allowing n itself as an
+entry would instead give 1051 pairs already in base 2.
 The conjecture says that, for every composite n ≥ 4, the number of such pairs
 at n exceeds the number at the prime counting function of n.
 -/
