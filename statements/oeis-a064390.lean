@@ -11,14 +11,18 @@ or `2^k * (4^n - 2^n + 1)` (with `k, n ∈ ℕ`):
 
   1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 16, 17, 18, 20, 24, 26, 32, ...
 
-Call a natural number `m` exceptional if the binary cyclic code of length
+Call a positive integer `m` exceptional if the binary cyclic code of length
 `2^k - 1` with defining zeros `w` and `w^m` (where `w` is a primitive element
 of `GF(2^k)`) is double-error-correcting for infinitely many `k`. The conjecture
 recorded in OEIS A064390 (due to Janwa, McGuire, and Wilson, 1995) states that
 the exceptional exponents `m` are precisely the terms of A064390 with the powers
 of `2` omitted (equivalently, `2^k * (2^n + 1)` with `n ≥ 1` or
 `2^k * (4^n - 2^n + 1)` with `n ≥ 2`, i.e., `2^k`-multiples of Gold and
-Kasami-Welch exponents).
+Kasami-Welch exponents). Hernando and McGuire proved the classification for odd
+exponents at least 3 (https://arxiv.org/abs/0903.2016). Doubling an exponent
+preserves the binary code since evaluating a binary polynomial at the square
+of a field element squares its value. The odd exponent 1 gives the Hamming
+code for lengths `2^k - 1` with `k ≥ 2`.
 
 Conventions:
 * `GF(2^k)` for `k ≥ 1` is `GaloisField 2 k`, and a primitive element `w` is a
@@ -67,9 +71,9 @@ def IsExceptional (m : ℕ) : Prop :=
 def InA064390 (m : ℕ) : Prop :=
   ∃ k n : ℕ, m = 2 ^ k * (2 ^ n + 1) ∨ m = 2 ^ k * (4 ^ n - 2 ^ n + 1)
 
-/-- OEIS A064390 conjecture (Janwa-McGuire-Wilson): a natural number `m` is
+/-- Classification recorded in OEIS A064390: a positive integer `m` is
 exceptional if and only if `m` belongs to A064390 and is not a power of `2`. -/
-theorem main : ∀ m : ℕ, IsExceptional m ↔ InA064390 m ∧ ¬ ∃ j : ℕ, m = 2 ^ j := by
+theorem main : ∀ m : ℕ, 0 < m → (IsExceptional m ↔ InA064390 m ∧ ¬ ∃ j : ℕ, m = 2 ^ j) := by
   sorry
 
 end OMA.S_oeis_a064390
