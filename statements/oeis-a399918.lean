@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# OEIS A399918: Conjectured Nieuwland number of the regular tetrahedron
+# OEIS A399918: Nieuwland number of the regular tetrahedron
 
 Source: https://oeis.org/A399918
 Credit: @dotneet
@@ -22,8 +22,10 @@ The regular tetrahedron `T` is realized as the convex hull in `ℝ³` of the fou
 `ν(P)` is invariant under uniform scaling and rigid motions, any regular tetrahedron has the same
 Nieuwland number.
 
-Conjecture (OEIS A399918; Steininger and Yurkevich): the Nieuwland number of the regular
-tetrahedron equals `√6 / (1 + √2) = 2√3 - √6 ≈ 1.01461187...`.
+OEIS A399918 gives the value `√6 / (1 + √2) = 2√3 - √6 ≈ 1.01461187...`.
+Bence Hervay's Lean formalization (https://bence.io/research/nieuwland-numbers/)
+establishes the optimum and characterizes it by `x^4 + 36 = 36*x^2` and an
+isolating interval inside `(1, 2)`. The displayed radical is the unique root in that interval `(1, 2)`.
 
 Formalization notes:
 * `regularTetrahedron` is `convexHull ℝ` of the four vertices `(1, 1, 1)`, `(1, -1, -1)`,
@@ -72,7 +74,7 @@ admitting a Rupert passage through `P`. -/
 noncomputable def nieuwlandNumber (P : Set (EuclideanSpace ℝ (Fin 3))) : ℝ :=
   sSup {ν : ℝ | HasRupertPassage P ν}
 
-/-- Conjecture (OEIS A399918): the Nieuwland number of the regular tetrahedron equals
+/-- The Nieuwland number in OEIS A399918 for the regular tetrahedron equals
 `√6 / (1 + √2)`. -/
 theorem main :
     nieuwlandNumber regularTetrahedron = Real.sqrt 6 / (1 + Real.sqrt 2) := by
