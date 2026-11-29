@@ -12,7 +12,10 @@ real algebraic numbers `xₙ = f^[n](5)` generating the number fields `Kₙ = �
 A260844(n) is the absolute field discriminant `a(n) = discr(Kₙ)`, beginning
 `1, 29, 4205, 59075645525, 10427850191150022432969513125, ...`.
 
-Conjecture (Clark Kimberling, OEIS A260844): `a(n + 1)` is divisible by `a(n)^2` for all `n ≥ 1`.
+Clark Kimberling conjectured in OEIS A260844 that `a(n + 1)` is divisible by `a(n)^2` for all `n ≥ 1`.
+The merged proof for A260457 (`proofs/oeis-a260457.lean`, theorem `OddTower.result`)
+establishes the divisibility for every odd seed and all indices. Taking the seed to be 5
+gives precisely this case: both recurrences start at 5 and apply the same positive root.
 
 Conventions:
 * `f` is defined on `ℝ` by `f x = (x + Real.sqrt (4 + x ^ 2)) / 2`, matching `[x; x, x, ...]` for
@@ -34,7 +37,7 @@ noncomputable def f (x : ℝ) : ℝ :=
 noncomputable def K (n : ℕ) : IntermediateField ℚ ℝ :=
   IntermediateField.adjoin ℚ {f^[n] (5 : ℝ)}
 
-/-- Conjecture (OEIS A260844): for every `n ≥ 1`, the field discriminant `a(n)` of `ℚ(f^[n](5))`
+/-- Discriminant divisibility for seed 5 (OEIS A260844): for every `n ≥ 1`, the field discriminant `a(n)` of `ℚ(f^[n](5))`
 satisfies `a(n)^2 ∣ a(n + 1)`. -/
 theorem main :
     ∀ n : ℕ, 1 ≤ n →
