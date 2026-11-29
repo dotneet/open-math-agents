@@ -11,8 +11,10 @@ squares; see Onno M. Cain, arXiv:1908.03236) if no `3 × 3` magic square consist
 distinct squares in `ZMod n` exists (meaning all `3` row sums, all `3` column sums, and both main
 diagonal sums are equal).
 
-Conjecture (OEIS A309810): the sequence of `70` orders
-`2, 3, ..., 114` listed in OEIS A309810 is complete.
+OEIS A309810 conjectured that its published list of 70 orders ending at 114 was complete.
+This historical claim is false. Observation 9.3 of Cain (https://arxiv.org/abs/1908.03236)
+includes 129 among the Parker orders for the same rings ℤ/nℤ. The statement below records
+the original completeness claim so that 129 is a counterexample to `main`.
 -/
 
 namespace OMA.S_oeis_a309810
