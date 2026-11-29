@@ -15,12 +15,10 @@ for the sixth power moment of the Riemann zeta function on the critical line:
 
   Integral_{t=0..T} |zeta(1/2 + i*t)|^6 dt ~ (42/9!) * c * T * (log T)^9
 
-as `T → +∞`. The arithmetic factor was conjectured by Conrey and Ghosh (1989);
-the geometric factor `42/9!` (with `42 = g_3`) was predicted by Keating and
-Snaith (1998) via random matrix theory, and the full formula was also derived
-heuristically by Conrey and Gonek (2001). Only the second moment (Hardy and
-Littlewood) and the fourth moment (Ingham) are known; the sixth moment
-asymptotic remains open.
+as `T → +∞`. Conrey and Ghosh conjectured this leading term, including the
+factor `42/9!` (https://arxiv.org/abs/math/9807187). Keating and Snaith
+recovered the factor from random matrix theory, and Conrey and Gonek obtained
+the same sixth-moment prediction by another method (https://arxiv.org/abs/math/9902162).
 
 Conventions:
 * `riemannZeta` is Mathlib's Riemann zeta function on `ℂ` (analytically
