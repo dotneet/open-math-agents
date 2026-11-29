@@ -9,11 +9,12 @@ Credit: @dotneet
 The grid graph `P_m × P_n` has vertices in an `m × n` rectangle, with
 edges between horizontally or vertically consecutive vertices. An induced
 path is a sequence of distinct vertices where two vertices are adjacent
-in the grid exactly when they are consecutive in the sequence. The
-conjecture (M. F. Hasler / Alain Goupil, OEIS A360917) states that for
-`n ≥ 1`, the greatest number of vertices in such an induced path in
-`P_4 × P_n` is `A047408(n + 1) - [n = 4] = 3 * (n + 1) - 2 - (n + 1) / 3`,
-with one subtracted when `n = 4`.
+in the grid exactly when they are consecutive in the sequence. For `n ≥ 1`, the greatest
+number of vertices in such a path in `P_4 × P_n` is
+`3 * (n + 1) - 2 - ⌊(n + 1) / 3⌋ - [n = 4]`, or `A047408(n + 1) - [n = 4]`.
+In particular the maximum in a 4 × 4 grid is 11. Blondin Massé and Goupil
+proved the width-four formula in “Snake Polyominoes of Maximal Area in a
+Rectangle” (https://arxiv.org/abs/2606.13155).
 -/
 
 namespace OMA.S_oeis_a360917
